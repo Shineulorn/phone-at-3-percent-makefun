@@ -1,21 +1,16 @@
-"""Your phone at 3% spends its last words on the login code."""
+"""Your Phone at 3% — one-line entry."""
 
-from pathlib import Path
-
-# Three percent left, and every digit of it is spite.
-LAST_WORDS = (
-    "If I die, the two-factor code dies with me. "
-    "Lock him out."
-)
-CAP = 140
+# At 3%, the phone holds the only key and knows it.
+ENTRY = "If I die, the two-factor code dies with me. Lock him out."
 
 
-def die() -> None:
-    assert 1 <= len(LAST_WORDS) <= CAP, len(LAST_WORDS)
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LAST_WORDS + "\n", encoding="utf-8")
+def main() -> None:
+    assert ENTRY.strip(), "entry must not be blank"
+    assert len(ENTRY.split()) <= 20, "entry must stay within the 20-word limit"
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    die()
+    main()
